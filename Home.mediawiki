@@ -19,4 +19,5 @@ All operations on a work are executed technically as actions implementing a simp
 ** [[Install from source]]
 ** [[Configuration file]]
 * [[Usage Guide]]
+** [[Web UI usage guide]]
 * [[Developer Guide]]
