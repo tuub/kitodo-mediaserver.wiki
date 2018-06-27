@@ -18,6 +18,7 @@ All operations on a work are executed technically as actions implementing a simp
 ** [[Install using Docker]]
 ** [[Install from source]]
 ** [[Configuration file]]
-* [[Usage Guide]]
+* Usage Guide
 ** [[Web UI usage guide]]
+** [[CLI usage guide]]
 * [[Developer Guide]]
