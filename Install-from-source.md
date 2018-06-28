@@ -7,7 +7,7 @@
 * Maven 3.3
 * (optionally for UI) NPM 8
 
-## Build from sourc
+## Build from source
 
 Download the source code:
 
