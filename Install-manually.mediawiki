@@ -31,10 +31,16 @@ cd /usr/local/kitodo-mediaserver
 # The version to be downloaded
 MS_VERSION=1.0
 
-wget -q https://github.com/tuub/kitodo-mediaserver/releases/download/${MS_VERSION}/kitodo-mediaserver-core-${MS_VERSION}.jar -O kitodo-mediaserver-core.jar
+# Download Fileserver
 wget -q https://github.com/tuub/kitodo-mediaserver/releases/download/${MS_VERSION}/kitodo-mediaserver-fileserver-${MS_VERSION}.war -O kitodo-mediaserver-fileserver.war
-wget -q https://github.com/tuub/kitodo-mediaserver/releases/download/${MS_VERSION}/kitodo-mediaserver-importer-${MS_VERSION}.jar -O kitodo-mediaserver-importer.jar
+
+# Download CLI
+wget -q https://github.com/tuub/kitodo-mediaserver/releases/download/${MS_VERSION}/kitodo-mediaserver-cli-${MS_VERSION}.jar -O kitodo-mediaserver-cli.jar
+
+# Download web UI
 wget -q https://github.com/tuub/kitodo-mediaserver/releases/download/${MS_VERSION}/kitodo-mediaserver-ui-${MS_VERSION}.war -O kitodo-mediaserver-ui.war
+
+# Download default configuration file
 wget -q https://raw.githubusercontent.com/tuub/kitodo-mediaserver/${MS_VERSION}/kitodo-mediaserver-core/src/main/resources/config/local.yml -O config/local.yml;
 </pre>
 
