@@ -1,25 +1,25 @@
-== Prerequisites ==
+## Prerequisites
 
 * Linux operating system (tested on Ubuntu 16.04 and 18.04)
 * Docker
 
-== Install ==
+## Install
 
 The Mediaserver Docker image contains everything you need for running the Mediaserver except the database. You can use an already existing database or run a new database container explicitly for Mediaserver.
 
 By default the fileserver listens on port 8980 and the UI on port 8981.
 
-=== Using docker-compose ===
+### Using docker-compose
 
 Docker-compose bundles the steps needed to run multiple docker containers with there settings and links in a simple YAML file. This is a sample configuration using the Mediaserver and a MySQL database.
 
 * Change the username and password for your database!
 * You need to configure the volumes to your needs to make the data persistent.
-* <code>MS_CREATE_TABLES=1</code> creates the database tables. Remove this variable afterwards.
+* `MS_CREATE_TABLES=1` creates the database tables. Remove this variable afterwards.
 
 For more information how to configure the Mediaserver see [[Install manually]] and [[Configuration file]].
 
-<pre>
+```yaml
 version: "2.2"
 
 services:
@@ -66,4 +66,4 @@ services:
 #      PMA_PORT: 3306
 #    ports:
 #      - '8080:80'
-</pre>
+```
