@@ -126,16 +126,15 @@ export CATALINA_OPTS="$CATALINA_OPTS -Dspring.config.location=classpath:/config/
 
 == Initialize database ==
 
-TODO
+Use the CLI to create the database schema:
+```
+java -jar kitodo-mediaserver-cli.jar initdb
+```
 
 == Run the Mediaserver ==
 
-The importer is a console application. Run it and it will Import the works in your hotfolder:
+The Fileserver and the UI are ready to run but you'll need some work data to be served. Use the CLI to import your Kitodo.Production works to the Mediaserver. Have a look at [[CLI usage guide]] to learn how to import works.
 
-<pre>
-java -jar kitodo-mediaserver-importer.jar
-</pre>
-
-To start the fileserver and the UI you have to start Tomcat. With the default Tomcat setup the fileserver should be reachable under <nowiki>http://any.domain.name/kitodo-mediaserver-fileserver/...</nowiki> and the UI should be under <nowiki>http://any.domain.name/kitodo-mediaserver-ui/</nowiki>. The default login is username: ''admin'', password: ''admin''. Please change the password after first login.
+To start the fileserver and the UI you have to start Tomcat. With the default Tomcat setup the fileserver should be reachable under <nowiki>http://any.domain.name/kitodo-mediaserver-fileserver/</nowiki> and the UI should be under <nowiki>http://any.domain.name/kitodo-mediaserver-ui/</nowiki>. Have a look at [[Web UI usage guide]] to learn how to use the web UI.
 
 To test the fileserver you can open an URL from one of the METS/MODS files of imported works. For example search for <code><mets:file ID="FILE_0001_THUMBS"</code> in your METS/MODS file and open the URL under xlink:href="..." in your web browser. If an image is shown and the image size is correct, it worked.
