@@ -1,4 +1,4 @@
-'''Kitodo.Mediaserver''' is a tool for management of digitization files. Features: 
+**Kitodo.Mediaserver** is a tool for management of digitization files. Features: 
 
 * Management of all files concerning a digitized work
 * Creation of derivatives for viewers on demand or by import
@@ -14,11 +14,11 @@ All operations on a work are executed technically as actions implementing a simp
 
 
 * [[Installation]]
-** [[Install manually]]
-** [[Install using Docker]]
-** [[Install from source]]
-** [[Configuration file]]
+  * [[Install manually]]
+  * [[Install using Docker]]
+  * [[Install from source]]
+  * [[Configuration file]]
 * Usage Guide
-** [[Web UI usage guide]]
-** [[CLI usage guide]]
+  * [[Web UI usage guide]]
+  * [[CLI usage guide]]
 * [[Developer Guide]]
