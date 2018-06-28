@@ -1,6 +1,6 @@
 This document describes how to install Kitodo Mediaserver.
 
-== Prerequisites ==
+## Prerequisites
 
 * Linux operating system (tested on Ubuntu 16.04 and 18.04)
 * OpenJDK JRE 8
@@ -10,24 +10,24 @@ This document describes how to install Kitodo Mediaserver.
 
 Mediaserver may run on other application servers supporting Java Servlet 3 too but this is untested and not supported. Same applies for Tomcat 7.0 and Tomcat 8.0.
 
-* We assume Tomcat is installed to '''/usr/local/tomcat'''.
+* We assume Tomcat is installed to **/usr/local/tomcat**.
 
-== Install Mediaserver ==
+## Install Mediaserver
 
-* We install the Mediaserver to '''/usr/local/kitodo-mediaserver'''.
-* We install version '''1.0'''.
-* The working data is stored in '''/var/lib/kitodo-mediaserver'''.
+* We install the Mediaserver to **/usr/local/kitodo-mediaserver**.
+* We install version **1.0**.
+* The working data is stored in **/var/lib/kitodo-mediaserver**.
 
-=== Create installation directories ===
+### Create installation directories
 
-<pre>
+```bash
 mkdir -p /usr/local/kitodo-mediaserver/config
 cd /usr/local/kitodo-mediaserver
-</pre>
+```
 
-=== Download Mediaserver ===
+### Download Mediaserver
 
-<pre>
+```bash
 # The version to be downloaded
 MS_VERSION=1.0
 
@@ -42,105 +42,105 @@ wget -q https://github.com/tuub/kitodo-mediaserver/releases/download/${MS_VERSIO
 
 # Download default configuration file
 wget -q https://raw.githubusercontent.com/tuub/kitodo-mediaserver/${MS_VERSION}/kitodo-mediaserver-core/src/main/resources/config/local.yml -O config/local.yml;
-</pre>
+```
 
-=== Link the Fileserver and UI to Tomcat ===
+### Link the Fileserver and UI to Tomcat
 
-<pre>
+```bash
 ln -s /usr/local/kitodo-mediaserver/kitodo-mediaserver-fileserver.war /usr/local/tomcat/webapps/
 # UI is optionally
 ln -s /usr/local/kitodo-mediaserver/kitodo-mediaserver-ui.war /usr/local/tomcat/webapps/
-</pre>
+```
 
-=== Create working directories ===
+### Create working directories
 
-<pre>
+```bash
 mkdir -p /var/lib/kitodo-mediaserver
 mkdir /var/lib/kitodo-mediaserver/hotfolder
 mkdir /var/lib/kitodo-mediaserver/importing
 mkdir /var/lib/kitodo-mediaserver/import_error
-</pre>
+```
 
 The cache directory is only needed if you want to use derivatives caching:
 
-<pre>
+```bash
 mkdir /var/lib/kitodo-mediaserver/cache
-</pre>
+```
 
-== Configure the Mediaserver ==
+## Configure the Mediaserver
 
-In ''/usr/local/kitodo-mediaserver/config/'' you will find the configuration file ''local.yml''. This file carries all your Mediaserver configuration. Have a look at the [[Configuration file]] reference to find out more about all settings.
+In */usr/local/kitodo-mediaserver/config/* you will find the configuration file *local.yml*. This file carries all your Mediaserver configuration. Have a look at the [[Configuration file]] reference to find out more about all settings.
 
-=== Database connection ===
+### Database connection
 
 You need to set up the database connection there (look at the [[Configuration file]] reference). This example is using a MySQL database:
 
-<pre>
+```yaml
 spring:
   datasource:
     url: jdbc:mysql://localhost/mediaserver?autoReconnect=true&useSSL=false
     username: kitodo
     password: kitodo
-</pre>
+```
 
-=== Data directories ===
+### Data directories
 
 You also have to set up your working directories. 
 
-<pre>
+```yaml
 importer:
   hotfolderPath: /var/lib/kitodo-mediaserver/hotfolder/
   importingFolderPath: /var/lib/kitodo-mediaserver/importing/
   errorFolderPath: /var/lib/kitodo-mediaserver/import_error/
-</pre>
+```
 
-=== Fileserver URL ===
+### Fileserver URL
 
 The fileserver needs to know the URL it is operating on. This URL needs to match the URLs in the METS/MODS files. You can set the root URL like this:
 
-<pre>
+```yaml
 fileserver:
   rootUrl: http://any.domain.name:8980/files/
-</pre>
+```
 
-Related to this URL is the path where the fileserver listens on image requests. I must contain the work ID (<code>{workId}</code>):
+Related to this URL is the path where the fileserver listens on image requests. I must contain the work ID (`{workId}`):
 
-<pre>
+```yaml
 fileserver:
   filePathPattern: /files/{workId}/**
-</pre>
+```
 
-=== Derivatives caching ===
+### Derivatives caching
 
 If you want to use derivative files caching, you need to activate it:
 
-<pre>
+```yaml
 fileserver:
   caching: true
   cachePath: /var/lib/kitodo-mediaserver/cache/
-</pre>
+```
 
-=== Tomcat configuration ===
+### Tomcat configuration
 
-To tell Tomcat to use your own external configuration file, we need to set a parameter in CATALINA_OPTS environment variable. Create or edit ''/usr/local/tomcat/bin/setenv.sh'' and add:
+To tell Tomcat to use your own external configuration file, we need to set a parameter in `CATALINA_OPTS` environment variable. Create or edit */usr/local/tomcat/bin/setenv.sh* and add:
 
-<pre>
+```bash
 export CATALINA_OPTS="$CATALINA_OPTS -Dspring.config.location=classpath:/config/,/usr/local/kitodo-mediaserver/config/"
-</pre>
+```
 
-'''Attention''': This setting will change all apps deployed on this Tomcat instance. If you have other apps running, you should use a special context XML file for the Mediaserver which is a bit more complex.
+**Attention**: This setting will change all apps deployed on this Tomcat instance. If you have other apps running, you should use a special context XML file for the Mediaserver which is a bit more complex.
 
-== Initialize database ==
+## Initialize database
 
 Use the CLI to create the database schema:
-```
+```bash
 java -jar kitodo-mediaserver-cli.jar initdb
 ```
 
-== Run the Mediaserver ==
+## Run the Mediaserver
 
 The Fileserver and the UI are ready to run but you'll need some work data to be served. Use the CLI to import your Kitodo.Production works to the Mediaserver. Have a look at [[CLI usage guide]] to learn how to import works.
 
-To start the fileserver and the UI you have to start Tomcat. With the default Tomcat setup the fileserver should be reachable under <nowiki>http://any.domain.name/kitodo-mediaserver-fileserver/</nowiki> and the UI should be under <nowiki>http://any.domain.name/kitodo-mediaserver-ui/</nowiki>. Have a look at [[Web UI usage guide]] to learn how to use the web UI.
+To start the fileserver and the UI you have to start Tomcat. With the default Tomcat setup the fileserver should be reachable under http://<span>a</span>ny.domain.name/kitodo-mediaserver-fileserver/ and the UI should be under http://<span>a</span>ny.domain.name/kitodo-mediaserver-ui/</nowiki>. Have a look at [[Web UI usage guide]] to learn how to use the web UI.
 
-To test the fileserver you can open an URL from one of the METS/MODS files of imported works. For example search for <code><mets:file ID="FILE_0001_THUMBS"</code> in your METS/MODS file and open the URL under xlink:href="..." in your web browser. If an image is shown and the image size is correct, it worked.
+To test the fileserver you can open an URL from one of the METS/MODS files of imported works. For example search for `<mets:file ID="FILE_0001_THUMBS"` in your METS/MODS file and open the URL under `xlink:href="..."` in your web browser. If an image is shown and the image size is correct, it worked.
