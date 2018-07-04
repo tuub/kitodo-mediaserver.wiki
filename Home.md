@@ -12,7 +12,7 @@ Using an administrator UI, you may block the access to the files of any work, a 
 
 All operations on a work are executed technically as actions implementing a simple action interface. Thus it is easy to extend the Kitodo.Mediaserver with new operations or replace existing ones with different implementations. A simple database makes it possible to either perform actions directly or just order them to be performed by another process later on.
 
-# Help
+## Help
 
 * [[Installation]]
   * [[Install manually]]
