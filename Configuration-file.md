@@ -36,6 +36,29 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
     * `defaultSize` (int): The default size in pixels the images are resized to.
   * `useGraphicsMagick` (bool): `true` or `false` - Weather to use [GraphicsMagick](http://www.graphicsmagick.org/) for image conversion.
   * `pathExtractionPatterns` (list of regex strings): TODO
+  * `watermarker`:
+    * `enabled` (bool): TODO
+    * `minSize (int: pixels): TODO
+    * `renderMode` (string): TODO 
+    * `textMode`: TODO
+      * `content` (string): TODO
+      * `font` (string): TODO
+      * `colorRGB` (string: RGB): TODO
+      * `size` (int: points): TODO 
+      * `gravity` (string): TODO
+      * `offsetX` (int: pixels): TODO
+      * `offsetY` (int: pixels): TODO
+    * `imageMode`:
+      * `path` (string): TODO
+      * `opacity` (int: percent): TODO
+      * `gravity` (string): TODO
+      * `offsetX` (int: pixels): TODO
+      * `offsetY` (int: pixels): TODO
+    * `extendCanvas`:
+      * `enabled` (boolean): TODO
+      * `backgroundColorRGB` (string: RGB): TODO
+      * `addX` (int: pixels): TODO
+      * `addY` (int:pixels): TODO
 
 * **`mets`**:
   * `originalFileGrpSuffix` (string): `ORIGINAL`, `PRESENTATION` or `FULLTEXT` - Which file group from the METS file should be used.
