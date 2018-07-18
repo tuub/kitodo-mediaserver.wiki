@@ -38,7 +38,7 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
   * `pathExtractionPatterns` (list of regex strings): TODO
   * `watermarker`:
     * `enabled` (bool): TODO
-    * `minSize (int: pixels): TODO
+    * `minSize` (int: pixels): TODO
     * `renderMode` (string): TODO 
     * `textMode`: TODO
       * `content` (string): TODO
