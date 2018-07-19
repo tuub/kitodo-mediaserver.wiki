@@ -40,20 +40,17 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
     * `enabled` (bool): `true` or `false` - Whether to add watermarks
     * `minSize` (int: pixels): Defines from which size on a watermark should be applied.
     * `renderMode` (string): `text` or `image`
+    * `gravity` (string): The edge position of the image from where to apply the text. Use cardinal direction like "north", "northeast", "southwest" etc  
+    * `offsetX` (int: pixels): Defines the vertical offset (x), based on the `gravity`
+    * `offsetY` (int: pixels): Defines the horizontal offset (y), based on the `gravity`
     * `textMode`:
       * `content` (string): The text to be applied
       * `font` (string): The font family to use
       * `colorRGB` (string: RGB): The font color, e.g. "22,33,44"
-      * `size` (int: points): The font size.
-      * `gravity` (string): The edge position of the image from where to apply the text. Use cardinal direction like "north", "northeast", "southwest" etc  
-      * `offsetX` (int: pixels): TODO
-      * `offsetY` (int: pixels): TODO
+      * `size` (int: points): The font size.      
     * `imageMode`:
       * `path` (string: filesystem path):
       * `opacity` (int: percent): TODO
-      * `gravity` (string): The edge position of the image from where to apply the image. Use cardinal direction like "north", "northeast", "southwest" etc
-      * `offsetX` (int: pixels): TODO
-      * `offsetY` (int: pixels): TODO
     * `extendCanvas`:
       * `enabled` (boolean): `true` or `false` - Whether to extend the canvas of the image
       * `backgroundColorRGB` (string: RGB): The background color of the extended area, e.g. "22,33,44"
