@@ -45,17 +45,17 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
     * `offsetY` (int: pixels): Defines the vertical offset (y), based on the `gravity`
     * `textMode`:
       * `content` (string): The text to be applied
-      * `font` (string): The font family to use
-      * `colorRGB` (string: RGB): The font color, e.g. "22,33,44"
-      * `size` (int: points): The font size.      
+      * `font` (string): The font family to use for the `content`, e.g. "Arial"
+      * `colorRGB` (string: RGB): The font color of the `content`, as rgb values: e.g. "22,33,44".
+      * `size` (int: points): The font size of the `content`.      
     * `imageMode`:
-      * `path` (string: filesystem path):
+      * `path` (string: filesystem path): The path to a watermark image.
       * `opacity` (int: percent): A percentage value for transparency (0 = not visible, 100 = fully visible)
     * `extendCanvas`:
       * `enabled` (boolean): `true` or `false` - Whether to extend the canvas of the image
-      * `backgroundColorRGB` (string: RGB): The background color of the extended area, e.g. "22,33,44"
+      * `backgroundColorRGB` (string: RGB): The background color of the extended area, as rgb values: e.g. "22,33,44".
       * `addX` (int: pixels): Defines how many pixels should be added to the canvas. Check watermark image dimensions (image mode), font size (text mode) and offsets to achieve good results.  
-      * `addY` (int:pixels): Defines how many pixels should be added to the canvas.
+      * `addY` (int: pixels): Defines how many pixels should be added to the canvas. Check watermark image dimensions (image mode), font size (text mode) and offsets to achieve good results.
 
 * **`mets`**:
   * `originalFileGrpSuffix` (string): `ORIGINAL`, `PRESENTATION` or `FULLTEXT` - Which file group from the METS file should be used.
