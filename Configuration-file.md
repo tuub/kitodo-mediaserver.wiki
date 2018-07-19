@@ -34,29 +34,29 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
 * **`conversion`**:
   * `jpeg`:
     * `defaultSize` (int): The default size in pixels the images are resized to.
-  * `useGraphicsMagick` (bool): `true` or `false` - Weather to use [GraphicsMagick](http://www.graphicsmagick.org/) for image conversion.
+  * `useGraphicsMagick` (bool): `true` or `false` - Whether to use [GraphicsMagick](http://www.graphicsmagick.org/) for image conversion.
   * `pathExtractionPatterns` (list of regex strings): TODO
   * `watermarker`:
-    * `enabled` (bool): TODO
-    * `minSize` (int: pixels): TODO
-    * `renderMode` (string): TODO 
-    * `textMode`: TODO
-      * `content` (string): TODO
-      * `font` (string): TODO
-      * `colorRGB` (string: RGB): TODO
-      * `size` (int: points): TODO 
-      * `gravity` (string): TODO
+    * `enabled` (bool): `true` or `false` - Whether to add watermarks
+    * `minSize` (int: pixels): Defines from which size on a watermark should be applied.
+    * `renderMode` (string): `text` or `image`
+    * `textMode`:
+      * `content` (string): The text to be applied
+      * `font` (string): The font family to use
+      * `colorRGB` (string: RGB): The font color, e.g. "22,33,44"
+      * `size` (int: points): The font size.
+      * `gravity` (string): The edge position of the image from where to apply the text. Use cardinal direction like "north", "northeast", "southwest" etc  
       * `offsetX` (int: pixels): TODO
       * `offsetY` (int: pixels): TODO
     * `imageMode`:
-      * `path` (string): TODO
+      * `path` (string: filesystem path):
       * `opacity` (int: percent): TODO
-      * `gravity` (string): TODO
+      * `gravity` (string): The edge position of the image from where to apply the image. Use cardinal direction like "north", "northeast", "southwest" etc
       * `offsetX` (int: pixels): TODO
       * `offsetY` (int: pixels): TODO
     * `extendCanvas`:
-      * `enabled` (boolean): TODO
-      * `backgroundColorRGB` (string: RGB): TODO
+      * `enabled` (boolean): `true` or `false` - Whether to extend the canvas of the image
+      * `backgroundColorRGB` (string: RGB): The background color of the extended area, e.g. "22,33,44"
       * `addX` (int: pixels): TODO
       * `addY` (int:pixels): TODO
 
