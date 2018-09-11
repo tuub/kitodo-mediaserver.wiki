@@ -24,19 +24,21 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
   * `path` (string: filesystem path): Path to the directory where log files should be saved.
   
 * **`fileserver`**:
+  * `rootUrl` (string: URL): The base URL for all files served by fileserver. It has to match the URLs in your METS/MODS files.
   * `filePathPattern` (string: URL path): The URL path to use for the file server. `/files/{workId}/**` will work for an URL like *http://<span>d</span>omain.de/files/ABC123/...*.
   * `caching` (bool): `true` or `false` - Enable or disable caching of produced derivatives. 
   * `cachePath` (string: filesystem path): Path to the cache files. The folder needs write permissions from the fileserver process.
   * `masterFileReaderXsl` (string: filesystem path): Path to a XSL file for reading work meta data.
   * `cacheClearCron` (string: UNIX Cron format): If scheduling is used this is the schedule in [UNIX cron](https://en.wikipedia.org/wiki/Cron) format like `0 5 2 * * *`.
   * `cacheClearSince` (int: seconds): File that are touched since this value should be deleted by a cache clear run.
+  * `allowedNetworks` (map: IP subnets): Contains multiple IP subnet definitions defining the access level for a work. Every work can have one network. There are two default networks: `global: 0.0.0.0/0,::/0` allows access from everywhere. `disabled: 0.0.0.0/32,::/128` disables access for everyone. `disabled` also allows to set a comment and to create a reduced METS/MODS file with less informations about the work.
 
 * **`conversion`**:
   * `jpeg`:
     * `defaultSize` (int): The default size in pixels the images are resized to.
   * `useGraphicsMagick` (bool): `true` or `false` - Whether to use [GraphicsMagick](http://www.graphicsmagick.org/) for image conversion.
   * `pathExtractionPatterns` (list of regex strings): TODO
-  * `watermarker`:
+  * `watermark`:
     * `enabled` (bool): `true` or `false` - Whether to add watermarks or not.
     * `minSize` (int: pixels): Defines the minimum horizontal size (x) when a watermark should be applied.
     * `renderMode` (string): `text` or `image`
@@ -59,6 +61,11 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
 
 * **`mets`**:
   * `originalFileGrpSuffix` (string): `ORIGINAL`, `PRESENTATION` or `FULLTEXT` - Which file group from the METS file should be used.
+  * `workLockReduceMetsXsl` (string: path): The path to the XSLT transformation file. This file is used to create a reduced METS/MODS file when disbaling a work.
+
+* **`indexing`**:
+  * `indexScriptUrl` (string: URL): The URL to Kitodo.Presentation forcing an reindexing of the work.
+  * `indexScriptMetsUrlArgName` (string): The URL parameter name containing the URL to the METS/MODS XML file when triggering the reindexing process in Kitodo.Presentation.
 
 * **`importer`**:
   * `hotfolderPath` (string: filesystem path): The directory where the mediaserver should check for new works to import.
@@ -68,7 +75,11 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
   * `workFilesPath` (string: filesystem path): All successfully imported works are in the directory. This is the main storage of the original work files and images where the Mediaserver looks for to create derivatives.
   * `workIdRegex` (string: regex): The work IDs must match this regular expression pattern to be valid.
   * `cron` (string): For job scheduling this defines when the jobs will run. It uses [UNIX cron](https://en.wikipedia.org/wiki/Cron) format like `0 5 2 * * *`.
-  * `validationFileGrps` (list of strings): Valid entries: `ORIGINAL`, `PRESENTATION` and `FULLTEXT` TODO
+  * `indexWorkAfterImport` (bool): `true` or `false` - Whether to call reindexing after import.
+  * `validationFileGrps` (list of strings): Valid entries: `ORIGINAL`, `PRESENTATION` and `FULLTEXT` (TODO)
+  * `actionsBeforeIndexing` (list): A list of action beans to be run before indexing.
+  * `actionsAfterSuccessfulIndexing` (list): A list of action beans to be run after indexing.
+  * `actionsToRequestAsynchronously` (list): A list of action beans to be run after indexing. These actions will be requested only and will run asynchronously later.
 
 * **`ui`**: Settings for UI - the web interface
   * `pagination`:
@@ -76,3 +87,4 @@ The `url` parameter uses the format `jdbc:mysql://DB-HOSTNAME/DB-NAME?autoReconn
       * `availableValues` (list of int): Number of elements that are available in the dropdown field under lists
   * `works`:
     * `searchableFields` (list of string): Which data base fields are searchable by "field:pattern" in the UI's search field
+    * `reduceMets` (bool): `true` or `false` - Whether to create a reduced METS/MODS file when disabling a work. This is only the default value for the UI and can be changed by the user when disabling a work.
