@@ -122,25 +122,43 @@ fileserver:
 
 ### Tomcat configuration
 
-To tell Tomcat to use your own external configuration file, we need to set a parameter in `CATALINA_OPTS` environment variable. Create or edit */usr/local/tomcat/bin/setenv.sh* and add:
+To tell Tomcat to use your own external configuration file, we need to set a parameter in `CATALINA_OPTS` or `JAVA_OPTS` environment variable. Create or edit */usr/local/tomcat/bin/setenv.sh* and add:
 
 ```bash
 export CATALINA_OPTS="$CATALINA_OPTS -Dspring.config.location=classpath:/config/,/usr/local/kitodo-mediaserver/config/"
 ```
 
-**Attention**: This setting will change all apps deployed on this Tomcat instance. If you have other apps running, you should use a special context XML file for the Mediaserver which is a bit more complex.
+On Ubuntu 16.04 you may set these variables in */etc/default/tomcat8*.
+
+**Attention**: This setting will affect all apps deployed on this Tomcat instance. If you have other apps running, you should use a special context XML file for the Mediaserver which is a bit more complex.
+
+### Setting config path for CLI
+
+The JAVA_OPTS needs to be set for the CLI too. You may create a wrapper script for the CLI.
+File */usr/local/bin/kitodo-mediaserver-cli*:
+
+```bash
+#!/usr/bin/env bash
+
+# Command line wrapper for Kitodo.Mediaserver CLI
+JAVA_OPTS="$JAVA_OPTS -Dspring.config.location=classpath:/config/,/usr/local/kitodo-mediaserver/config/"
+java $JAVA_OPTS -jar /usr/local/kitodo-mediaserver/kitodo-mediaserver-cli.jar "$@"
+
+exit $?
+```
 
 ## Initialize database
 
 Use the CLI to create the database schema:
 ```bash
-java -jar kitodo-mediaserver-cli.jar initdb
+java -jar kitodo-mediaserver-cli.jar updatedb
 ```
+Note: This works without JAVA_OPTS variable if config directory is in the working directory.
 
 ## Run the Mediaserver
 
 The Fileserver and the UI are ready to run but you'll need some work data to be served. Use the CLI to import your Kitodo.Production works to the Mediaserver. Have a look at [[CLI usage guide]] to learn how to import works.
 
-To start the fileserver and the UI you have to start Tomcat. With the default Tomcat setup the fileserver should be reachable under http://<span>a</span>ny.domain.name/kitodo-mediaserver-fileserver/ and the UI should be under http://<span>a</span>ny.domain.name/kitodo-mediaserver-ui/</nowiki>. Have a look at [[Web UI usage guide]] to learn how to use the web UI.
+To start the fileserver and the UI you have to start Tomcat. With the default Tomcat setup the fileserver should be reachable under http://<span>a</span>ny.domain.name/kitodo-mediaserver-fileserver/ and the UI should be under http://<span>a</span>ny.domain.name/kitodo-mediaserver-ui/. Have a look at [[Web UI usage guide]] to learn how to use the web UI.
 
 To test the fileserver you can open an URL from one of the METS/MODS files of imported works. For example search for `<mets:file ID="FILE_0001_THUMBS"` in your METS/MODS file and open the URL under `xlink:href="..."` in your web browser. If an image is shown and the image size is correct, it worked.
